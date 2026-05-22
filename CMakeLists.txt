@@ -12,4 +12,6 @@ add_executable(spaceOS
         network/Network_controller.hpp
         file_system/File_system.hpp
         bluetooth/Bluetooth_controller.hpp
+        Constants.hpp
+        peripherals/Peripheral_controller.hpp
 )

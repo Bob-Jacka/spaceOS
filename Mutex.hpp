@@ -56,7 +56,7 @@ void Mutex::release_mtx(void) {
             state = Available;
         }
     }
-    exit_critical_sect();
+    exit_critical_sec();
 }
 
 #endif

@@ -1,6 +1,12 @@
 #ifndef SPACEOS_SCHEDULER_HPP
 #define SPACEOS_SCHEDULER_HPP
 
+#include "Task.hpp"
+
+struct Task_list {
+    //
+};
+
 void context_switch(p_context p_old_context, p_context p_new_context);
 
 enum Sched_state {
@@ -48,16 +54,34 @@ void Scheduler::schedule() {
         p_old_task = p_running_task;
         p_new_task = ready_list.p_top;
 
-        p_new_task.state = Running;
+        p_new_task->set_state(Running);
         p_running_task = p_new_task;
 
         if (p_old_task == nullptr) {
             context_switch(nullptr, &p_new_task->context);
         } else {
-            p_old_task->state = Ready;
+            p_old_task->set_state(Ready);
             context_switch(&p_old_task->context, &p_new_task->context);
         }
     }
+}
+
+void Scheduler::start() {
+    //
+}
+
+/**
+ * Save registers state
+ */
+void Scheduler::enter_isr() {
+    //
+}
+
+/**
+ * Restore registers state
+ */
+void Scheduler::exit_isr() {
+    //
 }
 
 void context_switch(p_context p_old_context, p_context p_new_context) {
