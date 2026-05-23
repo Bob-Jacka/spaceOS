@@ -7,7 +7,7 @@ struct Task_list {
     //
 };
 
-void context_switch(p_context p_old_context, p_context p_new_context);
+void context_switch(Task::Context *p_old_context, Task::Context *p_new_context);
 
 enum Sched_state {
     Uninitialized,
@@ -15,9 +15,6 @@ enum Sched_state {
     Started
 };
 
-/**
- * I.e os
- */
 class Scheduler {
 public:
     void start();
@@ -27,6 +24,8 @@ public:
     void enter_isr(); ///enter interrupt service routine
 
     void exit_isr();
+
+    void register_new_task();
 
 private:
     static Task *p_running_task;
@@ -84,7 +83,15 @@ void Scheduler::exit_isr() {
     //
 }
 
-void context_switch(p_context p_old_context, p_context p_new_context) {
+void Scheduler::register_new_task() {
+    enter_critical_sec(); //cancel interrupt
+    Task new_task{};
+    ready_list.insert(this);
+    schedule();
+    exit_critical_sect(); //turn on interrupt functionality
+}
+
+void context_switch(Task::Context *p_old_context, Task::Context *p_new_context) {
     if (save_context(p_old_context)) {
         restore_context(p_new_context);
     }

@@ -13,6 +13,6 @@
 #define PASSWORD "123456789"
 
 //Chip pins:
-#define LED_PIN
+#define LED_PIN 13
 
 #endif

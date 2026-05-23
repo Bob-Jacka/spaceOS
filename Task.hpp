@@ -7,38 +7,34 @@ enum Task_state {
     Waiting
 };
 
-class Context final {
-public:
-    Context();
-
-    ~Context();
-
-    void context_init(Context *context, /* Function*/, Task
-
-    task);
-};
-
-void Context::context_init() {
-
-}
-
 typedef unsigned int Priority;
 typedef unsigned long Task_id;
-typedef Context *p_context;
 
 class Task final {
 public:
     Task(void(*function)(), Priority p, int stack_size);
 
-    void (*entry_point)();
-
     void set_state(Task_state new_state); ///simple setter
 
     Task_state get_state(void); ///simple getter
 
-private:
-    Task_id id;
+    class Context final {
+    private:
+        //
+    public:
+        Context();
+
+        ~Context();
+
+        void context_init(Context *cntx, void (*entry_point)(), const Task &task);
+    };
+
     Context context;
+
+private:
+    void (*entry_point)(); ///task to execute
+
+    Task_id id;
     Task_state state;
     Priority priority;
 
@@ -48,9 +44,20 @@ private:
     static Task_id next_id;
 };
 
+Task::Context::Context() {
+    //
+}
+
+Task::Context::~Context() {
+    //
+}
+
+void Task::Context::context_init(Context *cntx, void (*entry_point)(), const Task &task) {
+    //
+}
+
 Task::Task(void (*function)(), Priority p, int stack_size) {
     stack_size /= sizeof(int);
-    enter_critical_sec();
 
     id = Task::next_id++;
     state = Ready;
@@ -59,10 +66,7 @@ Task::Task(void (*function)(), Priority p, int stack_size) {
     p_stack = new int[stack_size];
     p_next = nullptr;
 
-    context.context_init(&context, run, this, p_stack + stack_size);
-    os.ready_list.insert(this); //TODO вынести в общей файл
-    os.schedule();
-    exit_critical_sect();
+    context.context_init(&context, function, *this);
 }
 
 void Task::set_state(Task_state new_state) {

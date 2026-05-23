@@ -9,9 +9,10 @@ add_executable(spaceOS
         Scheduler.hpp
         Mutex.hpp
         Timer.hpp
+        Constants.hpp
+        OS.hpp
         network/Network_controller.hpp
         file_system/File_system.hpp
         bluetooth/Bluetooth_controller.hpp
-        Constants.hpp
         peripherals/Peripheral_controller.hpp
 )
