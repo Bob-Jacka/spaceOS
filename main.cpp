@@ -6,6 +6,6 @@ void setup() {
     os_init();
 }
 
-[[noreturn]] void loop() {
-    while (true);
+void app_main(void) {
+	setup();
 }

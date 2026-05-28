@@ -12,6 +12,31 @@
 #include <ESPAsyncWebServer.h>
 #include <Adafruit_Sensor.h>
 
+#ifdef LANG_C
+
+void init_server() {
+    AsyncWebServer server(80);
+    WiFi.softAP(SSID, PASSWORD);
+    IPAddress IP = WiFi.softAPIP();
+    server.begin();
+}
+
+typedef struct {
+	//methods:
+	void (*init_server)(void);
+} Network_controller;
+
+//Create and initialize network controller
+Network_controller * create_net_controller() {
+	Network_controller *net_controller = (Network_controller*) malloc(sizeof(Network_controller)); //object like structure for network
+	net_controller->init_server = init_server;
+	return net_controller;
+}
+
+#endif //end of c style net controller
+
+#ifdef LANG_CPP
+
 class Network_controller final {
 public:
     Network_controller();
@@ -38,6 +63,8 @@ Network_controller::Network_controller() {
 Network_controller::~Network_controller() {
     //
 }
+
+#endif
 
 #endif
 #else

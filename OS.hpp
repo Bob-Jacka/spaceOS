@@ -9,7 +9,7 @@
 
 #include "bluetooth/Bluetooth_controller.hpp"
 
-Bluetooth_controller b_controller;
+Bluetooth_controller* b_controller;
 
 #endif
 
@@ -18,7 +18,7 @@ Bluetooth_controller b_controller;
 
 #include "file_system/File_system.hpp"
 
-File_system file_system;
+File_system_controller* file_system_controller;
 
 #endif
 
@@ -27,7 +27,7 @@ File_system file_system;
 
 #include "network/Network_controller.hpp"
 
-Network_controller net_controller;
+Network_controller* net_controller;
 
 #endif
 
@@ -35,13 +35,13 @@ Network_controller net_controller;
 void os_init() {
     digitalWrite(LED_PIN, HIGH); //add sign to user
 #ifdef NETWORK
-    net_controller.init_server();
+    net_controller->init_server();
 #endif
 #if defined(BLUETOOTH_CLASSIC) || defined(BLUETOOTH_LE)
-    b_controller.connect_device();
+    b_controller->connect_device();
 #endif
 #if defined(ESP32) || defined(ESP8266)
-    file_system.init_fs();
+    file_system_controller->init_fs();
 #endif
     digitalWrite(LED_PIN, LOW); //add sign to user
 }
